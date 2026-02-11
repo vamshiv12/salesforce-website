@@ -1,0 +1,10 @@
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+
+# Disallow admin pages from being indexed
+Disallow: /admin
+Disallow: /analytics
+
+# Sitemap location
+Sitemap: https://www.seifmohsen.com/sitemap.xml

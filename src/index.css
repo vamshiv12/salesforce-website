@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  background-color: #032d60;
+  /* Salesforce dark blue - only shows when zooming out beyond content */
+}
+
+/* Prevent horizontal overflow on mobile */
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: 100vw;
+  /* Prevent pinch-zoom on mobile to "lock" the page */
+  touch-action: pan-x pan-y;
+  /* Prevent "rubber-banding" / overscroll revealing background layer */
+}
+
+/* Remove default body centering that conflicts with portfolio layout */
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* Micro-interactions */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(0, 161, 224, 0.5);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(0, 161, 224, 0.8),
+      0 0 30px rgba(0, 161, 224, 0.6);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Button micro-interactions */
+.btn-interactive {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-interactive:hover {
+  transform: translateY(-2px);
+  animation: glow-pulse 2s ease-in-out 2;
+  /* Finite: 2 pulses on hover */
+}
+
+.btn-interactive:active {
+  transform: translateY(0);
+}
+
+/* Ripple effect on click */
+.btn-interactive::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s,
+    height 0.6s;
+}
+
+.btn-interactive:active::after {
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+  transition: 0s;
+}
+
+/* Card hover effects */
+.card-interactive {
+  transition: all 0.3s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 161, 224, 0.3);
+}
+
+/* Icon bounce on hover */
+.icon-bounce:hover {
+  animation: float-up 0.3s ease-in-out;
+}
+
+/* Smooth focus states */
+*:focus-visible {
+  outline: 2px solid #00a1e0;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Morning Theme Overrides */
+.morning {
+  --bg-primary: #e0f2fe;
+  /* Light blue/morning sky */
+  --text-primary: #0f172a;
+  /* Slate 900 */
+  --text-secondary: #334155;
+  /* Slate 700 */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Target both the root element (if it has .morning.text-white) and descendants */
+.morning.text-white,
+.morning .text-white {
+  color: var(--text-primary) !important;
+}
+
+.morning .text-white\/80,
+.morning .text-white\/70,
+.morning .text-white\/60,
+.morning .text-white\/40,
+.morning .text-white\/90 {
+  color: var(--text-secondary) !important;
+}
+
+.morning .bg-white\/5,
+.morning .bg-white\/10,
+.morning .bg-white\/15,
+.morning .bg-black\/30 {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  color: var(--text-primary);
+}
+
+.morning .border-white\/10,
+.morning .border-white\/20 {
+  border-color: var(--border-color) !important;
+}
+
+/* Force white text and dark backgrounds in modals/drawers */
+.force-white-text .text-white {
+  color: white !important;
+}
+
+.force-white-text .text-white\/90 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.force-white-text .text-white\/80 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.force-white-text .text-white\/70 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.force-white-text .text-white\/60 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.force-white-text .text-white\/40 {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Revert backgrounds in forced dark mode containers to keep glass effect on dark */
+.force-white-text .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: white !important;
+}
+
+.force-white-text .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.force-white-text .bg-white\/15 {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+}
+
+.force-white-text .bg-white\/20 {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.force-white-text .bg-black\/30 {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  color: white !important;
+}
+
+.force-white-text .border-white\/10,
+.force-white-text .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Static Background Elements - All animations removed */
+/* 
+ * Background elements (clouds, stars) are now completely static
+ * - No animations, no transforms, no will-change
+ * - Ultra-low CPU/GPU usage
+ * - Purely decorative, positioned for visual appeal
+ */
+
+/* Static background container - no animation, just containment for performance */
+.bg-static-container {
+  contain: layout style paint;
+  /* No will-change needed - elements are static */
+  pointer-events: none;
+}
+
+/* Disable all background animations globally */
+.bg-animation-container,
+.animate-cloud,
+.animate-star,
+.animate-orbit,
+.star-twinkle {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
