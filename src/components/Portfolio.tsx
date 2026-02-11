@@ -21,7 +21,6 @@ import {
   Eye,
   FileCode,
   FileText,
-  Filter,
   GitBranch,
   Github,
   Globe,
@@ -37,7 +36,6 @@ import {
   Presentation,
   Puzzle,
   Rocket,
-  Search,
   Sparkles,
   Star,
   Terminal,
@@ -68,7 +66,6 @@ import {
   ArrowUp,
   Moon,
   Sun,
-  Clock,
   PartyPopper,
 } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -398,121 +395,6 @@ function CodeyCharacter({ className = "" }: { className?: string }) {
 }
 
 // Einstein Character - The wise scientist
-function EinsteinCharacter({ className = "" }: { className?: string }) {
-  return (
-    <motion.svg
-      viewBox="0 0 200 220"
-      className={className}
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: 0.4 }}
-    >
-      {/* Body - Lab coat */}
-      <ellipse cx="100" cy="170" rx="45" ry="40" fill="white" />
-      <ellipse cx="100" cy="175" rx="40" ry="35" fill="#f0f0f0" />
-
-      {/* Head */}
-      <circle cx="100" cy="75" r="45" fill="#8b5cf6" />
-
-      {/* Wild hair */}
-      <ellipse cx="60" cy="50" rx="20" ry="25" fill="white" />
-      <ellipse cx="140" cy="50" rx="20" ry="25" fill="white" />
-      <ellipse cx="75" cy="35" rx="15" ry="20" fill="white" />
-      <ellipse cx="125" cy="35" rx="15" ry="20" fill="white" />
-      <ellipse cx="100" cy="30" rx="18" ry="15" fill="white" />
-
-      {/* Face */}
-      <circle cx="100" cy="80" r="32" fill="#ffd4a3" />
-
-      {/* Glasses */}
-      <circle
-        cx="82"
-        cy="75"
-        r="14"
-        fill="none"
-        stroke="#032d60"
-        strokeWidth="3"
-      />
-      <circle
-        cx="118"
-        cy="75"
-        r="14"
-        fill="none"
-        stroke="#032d60"
-        strokeWidth="3"
-      />
-      <line x1="96" y1="75" x2="104" y2="75" stroke="#032d60" strokeWidth="3" />
-      <line x1="68" y1="72" x2="55" y2="68" stroke="#032d60" strokeWidth="3" />
-      <line
-        x1="132"
-        y1="72"
-        x2="145"
-        y2="68"
-        stroke="#032d60"
-        strokeWidth="3"
-      />
-
-      {/* Eyes behind glasses */}
-      <circle cx="82" cy="75" r="5" fill="#032d60" />
-      <circle cx="118" cy="75" r="5" fill="#032d60" />
-      <circle cx="84" cy="73" r="1.5" fill="white" />
-      <circle cx="120" cy="73" r="1.5" fill="white" />
-
-      {/* Mustache */}
-      <path d="M80 95 Q90 88 100 95 Q110 88 120 95" fill="white" />
-
-      {/* Smile */}
-      <path
-        d="M85 100 Q100 112 115 100"
-        stroke="#032d60"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-
-      {/* Arms */}
-      <ellipse cx="50" cy="165" rx="12" ry="22" fill="white" />
-      <ellipse cx="150" cy="165" rx="12" ry="22" fill="white" />
-
-      {/* Hands */}
-      <circle cx="45" cy="185" r="10" fill="#ffd4a3" />
-      <circle cx="155" cy="185" r="10" fill="#ffd4a3" />
-
-      {/* Lightbulb (idea!) */}
-      <motion.g
-        animate={{ opacity: [0.5, 1, 0.5], y: [0, -3, 0] }}
-        transition={{ duration: 2, repeat: 3 }} // Finite: 3 pulses then stop
-      >
-        <ellipse cx="155" cy="50" rx="12" ry="15" fill="#ffc107" />
-        <rect x="150" y="62" width="10" height="8" fill="#666" rx="2" />
-        <line
-          x1="155"
-          y1="35"
-          x2="155"
-          y2="28"
-          stroke="#ffc107"
-          strokeWidth="2"
-        />
-        <line
-          x1="145"
-          y1="40"
-          x2="138"
-          y2="35"
-          stroke="#ffc107"
-          strokeWidth="2"
-        />
-        <line
-          x1="165"
-          y1="40"
-          x2="172"
-          y2="35"
-          stroke="#ffc107"
-          strokeWidth="2"
-        />
-      </motion.g>
-    </motion.svg>
-  );
-}
 
 // Static Salesforce Background - No animations, purely decorative
 const SalesforceBackground = memo(function SalesforceBackground({
@@ -1815,8 +1697,6 @@ export default function Portfolio() {
   }, []);
 
   const [drawer, setDrawer] = useState<Project | null>(null);
-  const [query] = useState("");
-  const [category] = useState("All");
   const [certImageLightbox, setCertImageLightbox] = useState<{
     src: string;
     alt: string;
